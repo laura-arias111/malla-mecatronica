@@ -1,79 +1,100 @@
-window.mallaData = [
-  // SEMESTRE 1
-  { id: "matematicas_basicas", nombre: "Matemáticas Básicas", semestre: 1, prerrequisitos: [] },
-  { id: "dibujo_basico", nombre: "Dibujo Básico", semestre: 1, prerrequisitos: [] },
-  { id: "taller_ingenieria", nombre: "Taller de Ingeniería Electrónica", semestre: 1, prerrequisitos: [] },
-  { id: "programacion", nombre: "Programación de Computadores", semestre: 1, prerrequisitos: [] },
-  { id: "desarrollo_sostenible", nombre: "Ingeniería y Desarrollo Sostenible", semestre: 1, prerrequisitos: [] },
-  { id: "calculo_diferencial", nombre: "Cálculo Diferencial", semestre: 1, prerrequisitos: ["matematicas_basicas"] },
-  { id: "ingles1", nombre: "Inglés I", semestre: 1, prerrequisitos: [] },
+// Plan de estudios: Ingeniería Mecatrónica, UNAL Bogotá (Acuerdo 6 de 2022)
+// comp: F = Fundamentación, D = Disciplinar, L = Libre elección, E = Lengua extranjera, N = Nivelación (no suma créditos)
 
-  // SEMESTRE 2
-  { id: "calculo_integral", nombre: "Cálculo Integral", semestre: 2, prerrequisitos: ["calculo_diferencial"] },
-  { id: "fund_mecanica", nombre: "Fundamentos de Mecánica", semestre: 2, prerrequisitos: ["calculo_diferencial"] },
-  { id: "algebra_lineal", nombre: "Álgebra Lineal", semestre: 2, prerrequisitos: ["matematicas_basicas"] },
-  { id: "tecnologia_mecanica", nombre: "Tecnología Mecánica Básica", semestre: 2, prerrequisitos: ["dibujo_basico", "desarrollo_sostenible"] },
-  { id: "ingles2", nombre: "Inglés II", semestre: 2, prerrequisitos: ["ingles1"] },
+const COMPONENTES = {
+  F: { nombre: "Fundamentación", meta: 56 },
+  D: { nombre: "Disciplinar", meta: 87 },
+  L: { nombre: "Libre elección", meta: 36 },
+  E: { nombre: "Inglés", meta: 12 },
+  N: { nombre: "Nivelación", meta: 0 }
+};
 
-  // SEMESTRE 3
-  { id: "electricidad_magnetismo", nombre: "Fund. Electricidad y Magnetismo", semestre: 3, prerrequisitos: ["fund_mecanica", "calculo_integral"] },
-  { id: "circuitos", nombre: "Circuitos Eléctricos I", semestre: 3, prerrequisitos: ["taller_ingenieria", "algebra_lineal"] },
-  { id: "quimica", nombre: "Principios de Química", semestre: 3, prerrequisitos: [] },
-  { id: "estatica", nombre: "Principios de Estática", semestre: 3, prerrequisitos: ["algebra_lineal"] },
-  { id: "calculo_varias", nombre: "Cálculo Varias Variables", semestre: 3, prerrequisitos: ["calculo_integral", "algebra_lineal"] },
-  { id: "probabilidad", nombre: "Probabilidad y Estadística Fundamental", semestre: 3, prerrequisitos: ["calculo_diferencial"] },
-  { id: "ingles3", nombre: "Inglés III", semestre: 3, prerrequisitos: ["ingles2"] },
+const CREDITOS_PROGRAMA = 179; // sin lengua extranjera
 
-  // SEMESTRE 4
-  { id: "ecuaciones", nombre: "Ecuaciones Diferenciales", semestre: 4, prerrequisitos: ["calculo_integral", "algebra_lineal"] },
-  { id: "poo", nombre: "Programación Orientada a Objetos", semestre: 4, prerrequisitos: ["programacion"] },
-  { id: "electronica_analoga", nombre: "Electrónica Análoga I", semestre: 4, prerrequisitos: ["circuitos"] },
-  { id: "dinamica", nombre: "Principios de Dinámica", semestre: 4, prerrequisitos: ["algebra_lineal"] },
-  { id: "libre_1", nombre: "Libre Elección", semestre: 4, prerrequisitos: [] },
-  { id: "libre_2", nombre: "Libre Elección", semestre: 4, prerrequisitos: [] },
-  { id: "ingles4", nombre: "Inglés IV", semestre: 4, prerrequisitos: ["ingles3"] },
+const MALLA = [
+  { semestre: 1, materias: [
+    { id: "matbas", nombre: "Matemáticas Básicas", cr: 0, codigo: "1000001", comp: "N", grupo: "Nivelación" },
+    { id: "calcdif", nombre: "Cálculo Diferencial", cr: 4, codigo: "1000004", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "progcomp", nombre: "Programación de Computadores", cr: 3, codigo: "2015734", comp: "F", grupo: "Informática y Herramientas de Ingeniería" },
+    { id: "tallerelec", nombre: "Taller de Ingeniería Electrónica", cr: 2, codigo: "2016509", comp: "D", grupo: "Ingeniería Electrónica" },
+    { id: "ids", nombre: "Ingeniería y Desarrollo Sostenible", cr: 3, codigo: "201765", comp: "D", grupo: "Investigación, Innovación y Desarrollo Tecnológico" },
+    { id: "dibujo", nombre: "Dibujo Básico", cr: 3, codigo: "2015711", comp: "F", grupo: "Expresión Gráfica" },
+    { id: "ingles1", nombre: "Inglés I", cr: 3, codigo: "", comp: "E", grupo: "Lengua extranjera" }
+  ]},
+  { semestre: 2, materias: [
+    { id: "calcint", nombre: "Cálculo Integral", cr: 4, codigo: "1000005", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "algebra", nombre: "Álgebra Lineal", cr: 4, codigo: "1000003", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "fundmec", nombre: "Fundamentos de Mecánica", cr: 4, codigo: "1000019", comp: "F", grupo: "Física" },
+    { id: "tecmec", nombre: "Tecnología Mecánica Básica", cr: 3, codigo: "2017278", comp: "D", grupo: "Ingeniería de Materiales y Procesos de Manufactura" },
+    { id: "ingles2", nombre: "Inglés II", cr: 3, codigo: "", comp: "E", grupo: "Lengua extranjera" }
+  ]},
+  { semestre: 3, materias: [
+    { id: "cvv", nombre: "Cálculo en Varias Variables", cr: 4, codigo: "1000006", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "probest", nombre: "Probabilidad y Estadística Fundamental", cr: 3, codigo: "1000013", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "fem", nombre: "Fundamentos de Electricidad y Magnetismo", cr: 4, codigo: "1000017", comp: "F", grupo: "Física" },
+    { id: "circ1", nombre: "Circuitos Eléctricos I", cr: 3, codigo: "2016489", comp: "D", grupo: "Ingeniería Electrónica" },
+    { id: "estatica", nombre: "Principios de Estática", cr: 3, codigo: "2016640", comp: "D", grupo: "Ingeniería de Diseño" },
+    { id: "quimica", nombre: "Principios de Química", cr: 3, codigo: "1000024", comp: "F", grupo: "Química" },
+    { id: "ingles3", nombre: "Inglés III", cr: 3, codigo: "", comp: "E", grupo: "Lengua extranjera" }
+  ]},
+  { semestre: 4, materias: [
+    { id: "ecdif", nombre: "Ecuaciones Diferenciales", cr: 4, codigo: "1000007", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "poo", nombre: "Programación Orientada a Objetos", cr: 3, codigo: "2016375", comp: "D", grupo: "Ingeniería Informática" },
+    { id: "elecan1", nombre: "Electrónica Análoga I", cr: 4, codigo: "2016495", comp: "D", grupo: "Ingeniería Electrónica" },
+    { id: "dinamica", nombre: "Principios de Dinámica", cr: 3, codigo: "2017271", comp: "D", grupo: "Ingeniería de Diseño" },
+    { id: "libre4a", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección", editable: true },
+    { id: "libre4b", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección", editable: true },
+    { id: "ingles4", nombre: "Inglés IV", cr: 3, codigo: "", comp: "E", grupo: "Lengua extranjera" }
+  ]},
+  { semestre: 5, materias: [
+    { id: "varcomp", nombre: "Variable Compleja", cr: 4, codigo: "2015159", comp: "F", grupo: "Matemáticas, Probabilidad y Estadística" },
+    { id: "optfis", nombre: "Optativa Física", cr: 3, codigo: "", comp: "F", grupo: "Física", editable: true, nota_cr: "3 o 4 créditos según la que elijas" },
+    { id: "sys1", nombre: "Señales y Sistemas I", cr: 3, codigo: "2016506", comp: "D", grupo: "Automatización, Control y Robótica" },
+    { id: "edatos", nombre: "Estructura de Datos", cr: 3, codigo: "2016699", comp: "D", grupo: "Ingeniería Informática" },
+    { id: "resmat", nombre: "Resistencia de Materiales", cr: 3, codigo: "2017277", comp: "D", grupo: "Ingeniería de Diseño" },
+    { id: "cim", nombre: "Ciencia e Ingeniería de Materiales", cr: 3, codigo: "2017256", comp: "D", grupo: "Ingeniería de Materiales y Procesos de Manufactura" }
+  ]},
+  { semestre: 6, materias: [
+    { id: "ingeco", nombre: "Ingeniería Económica", cr: 3, codigo: "2015703", comp: "F", grupo: "Ciencias Económicas y Administrativas" },
+    { id: "sys2", nombre: "Señales y Sistemas II", cr: 3, codigo: "2016507", comp: "D", grupo: "Automatización, Control y Robótica" },
+    { id: "elecdig1", nombre: "Electrónica Digital I", cr: 4, codigo: "2016498", comp: "D", grupo: "Ingeniería Electrónica" },
+    { id: "tpi", nombre: "Taller de Proyectos Interdisciplinarios", cr: 3, codigo: "2024045", comp: "D", grupo: "Investigación, Innovación y Desarrollo Tecnológico", req: "52 créditos aprobados" },
+    { id: "dismec", nombre: "Diseño Mecatrónico", cr: 3, codigo: "2017282", comp: "D", grupo: "Ingeniería de Diseño" },
+    { id: "optmat", nombre: "Optativa (Materiales y Procesos)", cr: 3, codigo: "2017273", comp: "D", grupo: "Ingeniería de Materiales y Procesos de Manufactura", editable: true }
+  ]},
+  { semestre: 7, materias: [
+    { id: "opteco", nombre: "Optativa (Económicas y Administrativas)", cr: 3, codigo: "", comp: "F", grupo: "Ciencias Económicas y Administrativas", editable: true },
+    { id: "control", nombre: "Control", cr: 4, codigo: "2016493", comp: "D", grupo: "Automatización, Control y Robótica" },
+    { id: "sensores", nombre: "Sensores y Actuadores", cr: 3, codigo: "2017287", comp: "D", grupo: "Automatización, Control y Robótica" },
+    { id: "redes", nombre: "Redes de Computadores", cr: 3, codigo: "2025967", comp: "D", grupo: "Ingeniería Informática" },
+    { id: "micro1", nombre: "Microcontroladores I", cr: 3, codigo: "2016753", comp: "D", grupo: "Ingeniería Electrónica" },
+    { id: "optinf", nombre: "Optativa (Informática y Herramientas)", cr: 3, codigo: "", comp: "F", grupo: "Informática y Herramientas de Ingeniería", editable: true }
+  ]},
+  { semestre: 8, materias: [
+    { id: "robotica", nombre: "Robótica", cr: 3, codigo: "2017770", comp: "D", grupo: "Automatización, Control y Robótica" },
+    { id: "optacr", nombre: "Optativa (Automatización, Control y Robótica)", cr: 3, codigo: "", comp: "D", grupo: "Automatización, Control y Robótica", editable: true },
+    { id: "servo", nombre: "Servomecanismos", cr: 3, codigo: "2017288", comp: "D", grupo: "Ingeniería de Diseño" },
+    { id: "libre8a", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true },
+    { id: "libre8b", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true },
+    { id: "libre8c", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true }
+  ]},
+  { semestre: 9, materias: [
+    { id: "pai", nombre: "Proyecto Aplicado de Ingeniería", cr: 4, codigo: "2017275", comp: "D", grupo: "Investigación, Innovación y Desarrollo Tecnológico", req: "65 créditos aprobados" },
+    { id: "apm", nombre: "Automatización de Procesos de Manufactura", cr: 3, codigo: "2017280", comp: "D", grupo: "Ingeniería de Materiales y Procesos de Manufactura" },
+    { id: "libre9a", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true },
+    { id: "libre9b", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true },
+    { id: "libre9c", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true }
+  ]},
+  { semestre: 10, materias: [
+    { id: "tg", nombre: "Trabajo de Grado", cr: 6, codigo: "2017297", comp: "D", grupo: "Investigación, Innovación y Desarrollo Tecnológico", req: "69 créditos aprobados" },
+    { id: "libre10a", nombre: "Libre Elección", cr: 3, codigo: "", comp: "L", grupo: "Libre elección / Profundización", editable: true },
+    { id: "libre10b", nombre: "Libre Elección", cr: 9, codigo: "", comp: "L", grupo: "Libre elección", editable: true }
+  ]}
+];
 
-  // SEMESTRE 5
-  { id: "variable_compleja", nombre: "Variable Compleja", semestre: 5, prerrequisitos: ["ecuaciones"] },
-  { id: "optativa_fisica", nombre: "Optativa Física", semestre: 5, prerrequisitos: ["ecuaciones", "fund_mecanica"] },
-  { id: "senales_1", nombre: "Señales y Sistemas I", semestre: 5, prerrequisitos: ["ecuaciones", "circuitos"] },
-  { id: "estructura_datos", nombre: "Estructura de Datos", semestre: 5, prerrequisitos: ["poo"] },
-  { id: "resistencia_materiales", nombre: "Resistencia de Materiales", semestre: 5, prerrequisitos: ["estatica"] },
-  { id: "ciencia_materiales", nombre: "Ciencia e Ingeniería de Materiales", semestre: 5, prerrequisitos: ["tecnologia_mecanica", "quimica"] },
-
-  // SEMESTRE 6
-  { id: "eco", nombre: "Ingeniería Económica", semestre: 6, prerrequisitos: ["calculo_integral"] },
-  { id: "senales_2", nombre: "Señales y Sistemas II", semestre: 6, prerrequisitos: ["variable_compleja", "senales_1"] },
-  { id: "electronica_digital", nombre: "Electrónica Digital I", semestre: 6, prerrequisitos: ["electronica_analoga"] },
-  { id: "taller_proyectos", nombre: "Taller de Proyectos Interdisciplinarios", semestre: 6, prerrequisitos: ["desarrollo_sostenible"] }, // Requiere también 52 créditos
-  { id: "diseno_mecatronico", nombre: "Diseño Mecatrónico", semestre: 6, prerrequisitos: ["dinamica", "resistencia_materiales"] },
-  { id: "optativa_6", nombre: "Optativa (Materiales/Procesos)", semestre: 6, prerrequisitos: ["ciencia_materiales", "resistencia_materiales"] },
-
-  // SEMESTRE 7
-  { id: "optativa_7a", nombre: "Optativa (Económico/Admin)", semestre: 7, prerrequisitos: ["eco", "electricidad_magnetismo"] },
-  { id: "control", nombre: "Control", semestre: 7, prerrequisitos: ["senales_2"] },
-  { id: "sensores", nombre: "Sensores y Actuadores", semestre: 7, prerrequisitos: ["senales_2"] },
-  { id: "redes", nombre: "Redes de Computadores", semestre: 7, prerrequisitos: ["estructura_datos"] },
-  { id: "micro", nombre: "Microcontroladores I", semestre: 7, prerrequisitos: ["electronica_digital"] },
-  { id: "optativa_7b", nombre: "Optativa (Informática)", semestre: 7, prerrequisitos: ["ecuaciones"] },
-
-  // SEMESTRE 8
-  { id: "robotica", nombre: "Robótica", semestre: 8, prerrequisitos: ["control"] },
-  { id: "optativa_8", nombre: "Optativa (Control/Robótica)", semestre: 8, prerrequisitos: ["control"] },
-  { id: "servomecanismos", nombre: "Servomecanismos", semestre: 8, prerrequisitos: ["diseno_mecatronico"] },
-  { id: "libre_3", nombre: "Libre Elección", semestre: 8, prerrequisitos: [] }, // Requiere 70% de carrera
-  { id: "libre_4", nombre: "Libre Elección", semestre: 8, prerrequisitos: [] },
-  { id: "libre_5", nombre: "Libre Elección", semestre: 8, prerrequisitos: [] },
-
-  // SEMESTRE 9
-  { id: "proyecto_aplicado", nombre: "Proyecto Aplicado de Ingeniería", semestre: 9, prerrequisitos: [] }, // Requiere 65% de carrera
-  { id: "automatizacion_manufactura", nombre: "Automatización de Procesos de Manufactura", semestre: 9, prerrequisitos: ["robotica", "sensores", "servomecanismos", "optativa_6"] },
-  { id: "libre_6", nombre: "Libre Elección", semestre: 9, prerrequisitos: [] }, // Requiere 70% de carrera
-  { id: "libre_7", nombre: "Libre Elección", semestre: 9, prerrequisitos: [] },
-  { id: "libre_8", nombre: "Libre Elección", semestre: 9, prerrequisitos: [] },
-
-  // SEMESTRE 10
-  { id: "trabajo_grado", nombre: "Trabajo de Grado", semestre: 10, prerrequisitos: ["proyecto_aplicado"] },
-  { id: "libre_9", nombre: "Libre Elección", semestre: 10, prerrequisitos: [] },
-  { id: "libre_10", nombre: "Libre Elección", semestre: 10, prerrequisitos: [] }
+// Lo que ya tenías tachado en tu malla anterior (solo se usa la primera vez)
+const APROBADAS_INICIALES = [
+  "matbas", "calcdif", "progcomp", "tallerelec", "ids", "dibujo", "ingles1",
+  "calcint", "algebra", "fundmec", "tecmec", "ingles2",
+  "estatica", "ingles3", "poo", "ingles4"
 ];
